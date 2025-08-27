@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>LINE 預約表單</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+</head>
+<body>
+  <h1>點擊下方連結預約</h1>
+  <a id="reserve-link" href="#" target="_blank">預約表單</a>
+
+  <script>
+    async function main() {
+      await liff.init({ liffId: "2008000616-2D9pR387" });
+
+      if (!liff.isLoggedIn()) {
+        liff.login();
+      } else {
+        const profile = await liff.getProfile();
+        const userId = profile.userId;
+
+        // Google 表單預填連結
+        const formBaseURL = "https://docs.google.com/forms/d/e/1FAIpQLSeych-BhgCkMGB69ts4zT8fimEfR-olBhsIBcuYSy9WBKhSHw/viewform?usp=pp_url";
+        const prefillURL = `${formBaseURL}&entry.813928114=${encodeURIComponent(userId)}`;
+
+        // 更新連結
+        document.getElementById("reserve-link").href = prefillURL;
+      }
+    }
+
+    main();
+  </script>
+</body>
+</html>
